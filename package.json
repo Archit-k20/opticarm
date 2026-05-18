@@ -1,0 +1,52 @@
+{
+  "name": "opticarm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chappe optical telegraph towers, glyphs, hops, and fog holds",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "bin": {
+    "opticarm": "./apps/cli/dist/index.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist coverage junit.xml apps/*/dist packages/*/dist *.tsbuildinfo apps/*/*.tsbuildinfo packages/*/*.tsbuildinfo",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:api": "vitest run tests/api",
+    "test:cli": "vitest run tests/cli",
+    "test:coverage": "vitest run --coverage",
+    "test:junit": "vitest run --reporter=default --reporter=junit --outputFile.junit=junit.xml",
+    "audit": "tsx tools/repo-audit.ts",
+    "audit:full": "tsx tools/repo-audit.ts --full",
+    "verify": "npm run audit && npm run format:check && npm run lint && npm run typecheck && npm run build && npm run test:coverage",
+    "dev:api": "tsx apps/api/src/index.ts",
+    "start:api": "node apps/api/dist/index.js",
+    "cli": "tsx apps/cli/src/index.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.32.0",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "24.1.0",
+    "@vitest/coverage-v8": "3.2.4",
+    "eslint": "9.32.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.6.2",
+    "rimraf": "6.0.1",
+    "tsx": "4.20.3",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.38.0",
+    "vitest": "3.2.4"
+  }
+}
