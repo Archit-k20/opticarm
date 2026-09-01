@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+.git
+.tmp
+tmp
+data
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.vitest
+junit.xml
+test-results
+Rules.md
