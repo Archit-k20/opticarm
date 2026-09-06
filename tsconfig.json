@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/domain" },
+    { "path": "packages/security" },
+    { "path": "packages/identity" },
+    { "path": "packages/persistence" },
+    { "path": "packages/application" },
+    { "path": "apps/api" },
+    { "path": "apps/cli" },
+    { "path": "packages/test-support" }
+  ]
+}
